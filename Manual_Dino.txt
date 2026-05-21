@@ -1,0 +1,112 @@
+============================================================
+1. DESCRIPCIÓN DEL PROYECTO
+============================================================
+
+Este proyecto implementa un sistema de visión por computadora para analizar el juego del dinosaurio de Google en tiempo real. El sistema captura la pantalla del juego, procesa los frames mediante técnicas clásicas de visión por computadora y detecta obstáculos dentro de una región de interés ubicada frente al dinosaurio.
+
+El sistema no modifica el código fuente del juego y no utiliza aprendizaje profundo, YOLO ni aprendizaje por refuerzo. La detección se realiza mediante umbralización, contornos, cuadros delimitadores y centroides.
+
+La región de interés se divide en dos zonas:
+
+- Qué viene: zona donde se observa el obstáculo cuando aún está lejos.
+- Qué hacer: zona donde se toma la decisión de saltar o agacharse cuando el obstáculo entra en una posición crítica.
+
+
+============================================================
+2. REQUISITOS
+============================================================
+
+Antes de ejecutar el proyecto, se recomienda tener instalado:
+
+- Anaconda o Miniconda
+- Python 3.10 o superior
+- Navegador con acceso al juego del dinosaurio
+
+El programa debe ejecutarse desde Anaconda Prompt para asegurar que se utilice correctamente el entorno de Python configurado para el proyecto.
+
+
+============================================================
+3. INSTALACIÓN
+============================================================
+
+Paso 1. Crear un entorno de Anaconda
+
+Abrir Anaconda Prompt y ejecutar:
+
+conda create -n dino python=3.10
+
+Paso 2. Activar el entorno
+
+conda activate dino
+
+Se usa conda activate dino para trabajar dentro de un entorno separado. Esto evita conflictos con otras versiones de Python o librerías instaladas en el sistema.
+
+Paso 3. Instalar dependencias
+
+pip install opencv-python
+pip install numpy
+pip install mss
+pip install pyautogui
+
+
+============================================================
+4. USO DEL SISTEMA
+============================================================
+
+Paso 1. Abrir Anaconda Prompt
+
+El programa debe ejecutarse desde Anaconda Prompt. Primero se debe activar el entorno del proyecto con:
+
+conda activate dino
+
+Paso 2. Ir a la carpeta del proyecto
+
+Desde Anaconda Prompt, entrar a la carpeta donde se encuentra el archivo Main.py. Por ejemplo:
+
+cd C:\Users\starl\OneDrive\Escritorio\ProyectoDino
+
+Paso 3. Abrir el juego
+
+Abrir el juego del dinosaurio en el navegador. Se recomienda usar modo claro para mejorar el contraste entre el fondo y los obstáculos.
+
+Paso 4. Ejecutar el programa
+
+Desde la carpeta del proyecto, ejecutar:
+
+python Main.py
+
+Paso 5. Seleccionar el área del juego
+
+Al iniciar el programa, aparecerá una ventana para seleccionar el área del juego.
+
+La selección inicial debe incluir:
+
+- Dinosaurio
+- Suelo
+- Espacio hacia adelante
+
+Aunque la selección general puede incluir al dinosaurio, la ROI interna usada para la detección queda ubicada frente al dinosaurio.
+
+Paso 6. Iniciar el juego
+
+Después de seleccionar el área, el sistema hará clic dentro del juego y presionará espacio para iniciar.
+
+Paso 7. Visualización
+
+Durante la ejecución se muestran ventanas de depuración:
+
+- Original: muestra el área capturada del juego.
+- ROI: muestra la región de interés frente al dinosaurio.
+- Binaria: muestra la imagen procesada mediante umbralización.
+
+En la ROI se pueden observar:
+
+- Cuadros delimitadores sobre obstáculos.
+- Centroide del obstáculo.
+- División entre “qué viene” y “qué hacer”.
+
+Paso 8. Salir del programa
+
+Para detener la ejecución, presionar:
+
+ESC
